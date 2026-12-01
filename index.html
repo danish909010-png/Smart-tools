@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free everyday calculators: area, paint, tiles, fuel mileage and travel cost. Fast, simple and mobile friendly.">
+<title>GKP Smart Tools — Free Everyday Calculators</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--brand:#2563eb;--brand2:#14b8a6;--shadow:0 12px 35px rgba(23,32,51,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10234e,#1d4ed8 65%,#0f766e);color:white;padding:22px max(5vw,20px) 64px}
+nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:850;font-size:1.2rem;letter-spacing:-.5px}.logo span{color:#5eead4}
+nav a{color:#eaf1ff;text-decoration:none;font-size:.92rem;margin-left:20px}
+.hero{max-width:1120px;margin:52px auto 0}.eyebrow{color:#99f6e4;font-size:.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.06;max-width:720px;margin:12px 0}
+.hero p{color:#dbeafe;max-width:610px;font-size:1.08rem;line-height:1.65;margin-bottom:24px}
+.search{width:min(100%,560px);padding:15px 18px;border:1px solid #ffffff55;border-radius:13px;background:#ffffffed;color:#172033;font-size:1rem;outline:none}
+main{max-width:1120px;margin:-30px auto 0;padding:0 20px 60px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:38px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px 20px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:1.35rem}.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 17px}
+h2{font-size:1.55rem;margin:0;letter-spacing:-.5px}.section-head p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);transition:.2s;cursor:pointer}
+.tool:hover{transform:translateY(-3px);border-color:#b9ccff}
+.tool-icon{width:46px;height:46px;border-radius:13px;background:#eff6ff;display:grid;place-items:center;font-size:1.5rem;margin-bottom:15px}
+.tool h3{margin:0 0 7px;font-size:1.08rem}.tool p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.tool button,.primary{margin-top:17px;border:0;background:var(--brand);color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+.tool button:hover,.primary:hover{background:#1d4ed8}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px;box-shadow:var(--shadow)}
+.panel.active{display:block}.panel-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.panel-top h2{font-size:1.35rem}.close{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;font-size:.88rem;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #cfd8e6;border-radius:10px;font-size:1rem;background:white;color:var(--ink)}
+.result{margin-top:17px;padding:15px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:750;min-height:50px}
+.hint{font-size:.84rem;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{background:#101c36;color:#dbeafe;padding:32px 20px;text-align:center}footer p{margin:6px;color:#a9b8d4;font-size:.9rem}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{padding-bottom:55px}nav a{margin-left:10px;font-size:.82rem}.hero{margin-top:38px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:1.1rem}.stat small{font-size:.72rem}.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="logo">GKP <span>SMART TOOLS</span></div><div><a href="#tools">Tools</a><a href="#about">About</a></div></nav>
+  <div class="hero">
+    <div class="eyebrow">Simple tools. Smarter everyday decisions.</div>
+    <h1>Useful calculators for real life.</h1>
+    <p>Calculate room area, estimate paint and tiles, check your vehicle mileage and plan fuel costs — quickly, freely and from any device.</p>
+    <input class="search" id="search" placeholder="Search a tool, e.g. mileage or area…" aria-label="Search tools">
+  </div>
+</header>
+<main id="tools">
+  <div class="stats">
+    <div class="stat"><strong>100% Free</strong><small>No subscription required</small></div>
+    <div class="stat"><strong>Mobile Ready</strong><small>Works on phone and desktop</small></div>
+    <div class="stat"><strong>Instant Results</strong><small>Calculations in your browser</small></div>
+  </div>
+  <div class="section-head"><div><h2>Explore all tools</h2><p>Choose a calculator to get started.</p></div></div>
+  <div class="grid" id="toolGrid">
+    <article class="tool" data-name="area room floor land calculator"><div class="tool-icon">📐</div><h3>Area Calculator</h3><p>Calculate room, floor or plot area using length and width.</p><button onclick="openTool('area')">Open calculator →</button></article>
+    <article class="tool" data-name="paint wall calculator"><div class="tool-icon">🎨</div><h3>Paint Calculator</h3><p>Estimate how much paint you need for your walls.</p><button onclick="openTool('paint')">Open calculator →</button></article>
+    <article class="tool" data-name="tiles flooring calculator"><div class="tool-icon">🧱</div><h3>Tile Calculator</h3><p>Estimate tile quantity for a floor or room.</p><button onclick="openTool('tiles')">Open calculator →</button></article>
+    <article class="tool" data-name="mileage bike car fuel calculator"><div class="tool-icon">⛽</div><h3>Mileage Calculator</h3><p>Find your vehicle's average mileage in km per litre.</p><button onclick="openTool('mileage')">Open calculator →</button></article>
+    <article class="tool" data-name="fuel trip travel cost calculator"><div class="tool-icon">🛣️</div><h3>Trip Fuel Cost</h3><p>Estimate fuel expense for your next journey.</p><button onclick="openTool('fuel')">Open calculator →</button></article>
+    <article class="tool" data-name="distance calculator kilometers"><div class="tool-icon">📍</div><h3>Distance Calculator</h3><p>Calculate straight-line distance between two map coordinates.</p><button onclick="openTool('distance')">Open calculator →</button></article>
+  </div>
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="panel-top"><h2 id="panelTitle">Calculator</h2><button class="close" onclick="closeTool()">✕ Close</button></div>
+    <div id="panelBody"></div>
+    <div class="result" id="result">Enter values to see your result.</div>
+    <p class="hint" id="hint"></p>
+  </section>
+  <section id="about" style="margin-top:42px"><div class="section-head"><div><h2>Made to be simple</h2><p>No sign-up. No complicated steps. Just practical tools when you need them.</p></div></div></section>
+</main>
+<footer><strong>GKP Smart Tools</strong><p>Free everyday calculators · Made for everyone</p><p>Always double-check estimates before purchasing materials or starting a project.</p></footer>
+<script>
+const panel=document.getElementById('panel'), body=document.getElementById('panelBody'), result=document.getElementById('result'), title=document.getElementById('panelTitle'), hint=document.getElementById('hint');
+const field=(id,label,placeholder,step='any')=>`<div><label for="${id}">${label}</label><input id="${id}" type="number" min="0" step="${step}" placeholder="${placeholder}"></div>`;
+function show(titleText,fields,buttonText,fn,hintText=''){title.textContent=titleText;body.innerHTML=`<div class="fields">${fields}</div><button class="primary" id="calculate">${buttonText}</button>`;result.textContent='Enter values and calculate.';hint.textContent=hintText;panel.classList.add('active');document.getElementById('calculate').onclick=fn;panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function val(id){return Number(document.getElementById(id).value)}
+function output(s){result.textContent=s}
+function openTool(type){
+ if(type==='area')show('Area Calculator',field('length','Length (metres)','e.g. 5')+field('width','Width (metres)','e.g. 4'),'Calculate area',()=>{let a=val('length')*val('width');output(a>0?`Area: ${a.toFixed(2)} m²  |  ${(a*10.7639).toFixed(2)} sq ft`:'Please enter valid dimensions.')},'For a rectangular space: length × width.');
+ if(type==='paint')show('Paint Calculator',field('area','Total wall area (m²)','e.g. 45')+field('coverage','Coverage per litre (m²)','e.g. 10')+field('coats','Number of coats','e.g. 2','1'),'Estimate paint',()=>{let a=val('area'),c=val('coverage'),n=val('coats'),v=a*n/c;output(a>0&&c>0&&n>0?`Estimated paint needed: ${v.toFixed(2)} litres`:'Please enter valid values.')},'Actual paint use varies by surface texture, product and application.');
+ if(type==='tiles')show('Tile Calculator',field('floor','Floor area (m²)','e.g. 20')+field('tile','One tile area (m²)','e.g. 0.36')+field('waste','Extra allowance (%)','e.g. 10','1'),'Calculate tiles',()=>{let a=val('floor'),t=val('tile'),w=val('waste'),n=Math.ceil(a/t*(1+w/100));output(a>0&&t>0&&w>=0?`Tiles required: ${n} pieces (including ${w}% extra)`:'Please enter valid values.')},'Enter tile area, not tile length. Add extra allowance for cuts and breakage.');
+ if(type==='mileage')show('Mileage Calculator',field('distance','Distance travelled (km)','e.g. 240')+field('litres','Fuel used (litres)','e.g. 4'),'Calculate mileage',()=>{let d=val('distance'),l=val('litres');output(d>0&&l>0?`Your vehicle mileage: ${(d/l).toFixed(2)} km/l`:'Please enter valid values.')});
+ if(type==='fuel')show('Trip Fuel Cost',field('distance','Total trip distance (km)','e.g. 350')+field('mileage','Vehicle mileage (km/l)','e.g. 40')+field('price','Fuel price (₹/litre)','e.g. 100'),'Estimate trip cost',()=>{let d=val('distance'),m=val('mileage'),p=val('price');output(d>0&&m>0&&p>0?`Fuel needed: ${(d/m).toFixed(2)} litres  |  Estimated cost: ₹${(d/m*p).toFixed(2)}`:'Please enter valid values.')},'Use the total distance for the complete trip, including return journey.');
+ if(type==='distance')show('Coordinate Distance',field('lat1','Start latitude','e.g. 26.7606')+field('lon1','Start longitude','e.g. 83.3732')+field('lat2','End latitude','e.g. 25.3176')+field('lon2','End longitude','e.g. 82.9739'),'Calculate distance',()=>{let x=[val('lat1'),val('lon1'),val('lat2'),val('lon2')];if(x.some(v=>!Number.isFinite(v))||Math.abs(x[0])>90||Math.abs(x[2])>90||Math.abs(x[1])>180||Math.abs(x[3])>180){output('Please enter valid latitude and longitude values.');return}let r=Math.PI/180,dlat=(x[2]-x[0])*r,dlon=(x[3]-x[1])*r,a=Math.sin(dlat/2)**2+Math.cos(x[0]*r)*Math.cos(x[2]*r)*Math.sin(dlon/2)**2,km=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));output(`Straight-line distance: ${km.toFixed(2)} km`)},'This is straight-line distance, not road or driving distance. Coordinates can be copied from a map.');
+}
+function closeTool(){panel.classList.remove('active')}
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.tool').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none')});
+</script>
+</body></html>
